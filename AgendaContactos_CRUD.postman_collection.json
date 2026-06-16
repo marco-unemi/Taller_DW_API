@@ -1,0 +1,146 @@
+{
+  "info": {
+    "name": "Agenda de Contactos — CRUD",
+    "description": "Colección Postman para el taller de MongoDB + Node.js.\nTemática: Agenda de Contactos.\nCubre: POST (5 campos), POST (7 campos), GET todos, GET por ID, PUT, DELETE.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url",     "value": "http://localhost:3000" },
+    { "key": "contacto_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1️⃣ POST — Crear contacto con 5 campos (obligatorios)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.data && res.data._id) {",
+              "  pm.collectionVariables.set('contacto_id', res.data._id);",
+              "  console.log('ID guardado:', res.data._id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/contactos", "host": ["{{base_url}}"], "path": ["api","contactos"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"María\",\n  \"apellido\": \"González\",\n  \"telefono\": \"0987654321\",\n  \"email\": \"maria.gonzalez@email.com\",\n  \"direccion\": \"Av. 17 de Septiembre, Milagro\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2️⃣ POST — Crear contacto con 6 campos (+empresa)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/contactos", "host": ["{{base_url}}"], "path": ["api","contactos"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Carlos\",\n  \"apellido\": \"Carriel\",\n  \"telefono\": \"0991234567\",\n  \"email\": \"carlos.carriel@empresa.ec\",\n  \"direccion\": \"Ciudadela El Paraíso, Guayaquil\",\n  \"empresa\": \"TechSolutions S.A.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3️⃣ POST — Crear contacto con 7 campos (+empresa y fechaNacimiento)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/contactos", "host": ["{{base_url}}"], "path": ["api","contactos"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Laura\",\n  \"apellido\": \"Rodríguez\",\n  \"telefono\": \"0912345678\",\n  \"email\": \"laura.rodriguez@gmail.com\",\n  \"direccion\": \"Av. Kennedy Norte, Guayaquil\",\n  \"empresa\": \"UNEMI\",\n  \"fechaNacimiento\": \"1998-03-15T00:00:00.000Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4️⃣ POST — Crear contacto con 7 campos (segundo completo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/contactos", "host": ["{{base_url}}"], "path": ["api","contactos"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Andrés\",\n  \"apellido\": \"Morales\",\n  \"telefono\": \"0923456789\",\n  \"email\": \"andres.morales@outlook.com\",\n  \"direccion\": \"Calle Rocafuerte 210, Milagro\",\n  \"empresa\": \"Banco Pichincha\",\n  \"fechaNacimiento\": \"1995-11-22T00:00:00.000Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5️⃣ GET — Consultar TODOS los contactos",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/contactos", "host": ["{{base_url}}"], "path": ["api","contactos"] }
+      }
+    },
+    {
+      "name": "6️⃣ GET — Consultar contacto por ID",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/contactos/{{contacto_id}}", "host": ["{{base_url}}"], "path": ["api","contactos","{{contacto_id}}"] }
+      }
+    },
+    {
+      "name": "7️⃣ PUT — Actualizar teléfono y dirección",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/contactos/{{contacto_id}}", "host": ["{{base_url}}"], "path": ["api","contactos","{{contacto_id}}"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"telefono\": \"0999887766\",\n  \"direccion\": \"Av. Principal 999, Milagro (actualizado)\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8️⃣ PUT — Actualizar email y empresa",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/contactos/{{contacto_id}}", "host": ["{{base_url}}"], "path": ["api","contactos","{{contacto_id}}"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"nueva.direccion@empresa.ec\",\n  \"empresa\": \"Empresa Actualizada S.A.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9️⃣ DELETE — Eliminar contacto por ID",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{base_url}}/api/contactos/{{contacto_id}}", "host": ["{{base_url}}"], "path": ["api","contactos","{{contacto_id}}"] }
+      }
+    },
+    {
+      "name": "🔟 GET — Verificar eliminación (lista vacía o sin el contacto)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/contactos", "host": ["{{base_url}}"], "path": ["api","contactos"] }
+      }
+    },
+    {
+      "name": "❌ GET — Error: ID inexistente (debe devolver 404)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/contactos/000000000000000000000000", "host": ["{{base_url}}"], "path": ["api","contactos","000000000000000000000000"] }
+      }
+    },
+    {
+      "name": "❌ POST — Error: sin campos obligatorios (debe devolver 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/contactos", "host": ["{{base_url}}"], "path": ["api","contactos"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Solo nombre\"\n}"
+        }
+      }
+    }
+  ]
+}
